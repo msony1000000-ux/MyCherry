@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي منه 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --deep-red: #d4145a;
+            --soft-white: #fff5f5;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: #fff5f5;
+            scroll-behavior: smooth;
+        }
+
+        /* شاشة الباسورد */
+        #password-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 2000; transition: 1s ease-in-out;
+        }
+
+        .pass-box {
+            background: white; padding: 40px; border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center;
+            border: 2px solid var(--primary-pink); width: 85%; max-width: 350px;
+        }
+
+        input {
+            padding: 12px; border: 2px solid var(--primary-pink);
+            border-radius: 15px; outline: none; text-align: center; font-size: 18px;
+            width: 90%; margin-top: 10px;
+        }
+
+        button {
+            margin-top: 20px; padding: 12px 30px; background: var(--deep-red);
+            color: white; border: none; border-radius: 15px; cursor: pointer;
+            font-weight: bold; font-family: 'Cairo';
+        }
+
+        /* الصندوق والصورة */
+        #gift-scene {
+            display: none; height: 100vh; width: 100%;
+            flex-direction: column; justify-content: center; align-items: center;
+            position: relative; z-index: 100;
+        }
+
+        .gift-box-container {
+            font-size: 100px; cursor: pointer; animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+        }
+
+        .menna-photo {
+            width: 250px; height: 250px; border-radius: 50%;
+            border: 6px solid white; position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1500; display: none;
+        }
+
+        .scrolled-photo {
+            top: 10px !important;
+            width: 130px !important;
+            height: 130px !important;
+            transform: translate(-50%, 0) scale(1) !important;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #main-content {
+            display: none; padding: 20px;
+            padding-top: 80vh;
+            background: linear-gradient(to bottom, #fff5f5, #ffebf0);
+        }
+
+        .letter {
+            background: white; max-width: 500px; margin: 40px auto;
+            padding: 25px; border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(212, 20, 90, 0.08);
+            transform: translateY(50px); opacity: 0; transition: 1s ease-out;
+            border: 1px solid #ffccd5;
+        }
+
+        .letter.show { transform: translateY(0); opacity: 1; }
+
+        h1 { font-family: 'Amiri', serif; color: var(--deep-red); text-align: center; margin-top: 0; }
+        p { line-height: 1.8; font-size: 1.15rem; color: #444; text-align: center; }
+        .highlight { color: var(--deep-red); font-weight: bold; }
+        
+        #click-hint { color: #d4145a; margin-top: 10px; font-weight: bold; animation: fade 1.5s infinite; }
+        @keyframes fade { 0%, 100% {opacity: 1;} 50% {opacity: 0.5;} }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong" preload="auto"></audio>
+
+    <div id="password-screen">
+        <div class="pass-box">
+            <h2>أهلاً يا كرزتي ❤️</h2>
+            <p style="color: #666; font-size: 14px;">The password is your birthday my cherry 🌸🍒</p>
+            <input type="password" id="passInput" placeholder="Enter Password...">
+            <br>
+            <button onclick="checkPass()">افتحي قلبي</button>
+        </div>
+    </div>
+
+    <div id="gift-scene">
+        <div class="gift-box-container" id="box" onclick="openGift()">🎁</div>
+        <p id="click-hint">دوسي على الهدية يا كرزتي 🍒</p>
+        <img src="1000315230.jpg" id="mennaPhoto" class="menna-photo" alt="منه">
+    </div>
+
+    <div id="main-content">
+        <div class="letter">
+            <h1>إلى توأم روحي منوشتي ❤️</h1>
+            <p>حبي ليكي يا <span class="highlight">كرزتي</span> مش مجرد كلام بيتقال 🫂 ولا حروف بتتكتب.. حبي ليكي حاجة مفيش وصف يقدر يلمها 🌎💕 حاجة بدأت من أول ما عيوني وقعت على عيونك من أول ضحكة ضحكتيها💓💖 وكانت السبب إني أحب الدنيا شوية زيادة♥😘</p>
+        </div>
+
+        <div class="letter">
+            <p>انتي مش مجرد حد في حياتي🤎💗 انتي الحياة نفسها انتي الأمان اللي بدور عليه وسط الزحمة🙃♥ الحضن اللي لما الدنيا تضيق بيا بحس إنه بيحاوطني ♥😘 حتى لو مش موجود والضحكة اللي بتخليني أنسى أي حاجة مضايقاني💖😇</p>
+        </div>
+
+        <div class="letter">
+            <p>عارفة يا نوني؟ وجودك جنبي هو اللي بيخليني أصدق إن لسه فيه حاجات حلوة في الدنيا.. انتي "اسمي" اللي بفتخر بيه، وانتي الأغنية اللي قلبي بيعزفها كل ما يشوفك 🎵❤️</p>
+        </div>
+
+        <div class="letter">
+            <p>زي ما أبيوسف قال "على ما يدوب التلج".. أنا قلبي داب في حبك من زمان، ومش مستني التلج يدوب عشان أقولك إني بتمناكي في كل ثانية ❄️🔥</p>
+        </div>
+
+        <div class="letter">
+            <p>انتي أم عيالي، وشريكة عمري، والكتف اللي بسند عليه.. وعد مني إني هفضل حمايتك وسندك لأخر نفس في عمري.. بحبك حب ملوش نهاية 💍💕</p>
+        </div>
+
+        <div class="letter">
+            <p>ومع بداية سنة جديدة من عمرك، وبعد ما تميتي الـ 18 سنة، عايز أقولك إن أمنيتي الوحيدة السنة دي وكل سنة هي إن ضحكتك متمشيش عن وشك أبداً، وتفضلي منورة دنيتي يا ميمي 🎆✨</p>
+        </div>
+
+        <div class="letter">
+            <p>كل سنة وانتي طيبة يا حبيبتي.. سنة جديدة سعيدة علينا سوا، ويا رب تكون سنة العوض والجمال زي جمال قلبك كده 🌸🍒</p>
+        </div>
+        
+        <div style="text-align: center; padding: 40px; color: #d4145a; font-weight: bold;">
+            <p>كل سنة واحنا سوا يا منه.. وسنتك الـ 18 تكون بداية أجمل لأيامنا 💍❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const playlist = [
+            'esmy.mp3',
+            'abyusif.mp3',
+        ];
+        let currentSongIndex = 0;
+        const audioPlayer = document.getElementById('loveSong');
+
+        function playNextSong() {
+            if (currentSongIndex < playlist.length) {
+                audioPlayer.src = playlist[currentSongIndex];
+                audioPlayer.play();
+                currentSongIndex++;
+            } else {
+                currentSongIndex = 0;
+                playNextSong();
+            }
+        }
+
+        audioPlayer.onended = playNextSong;
+
+        function checkPass() {
+            if(document.getElementById('passInput').value === '252008') {
+                document.getElementById('password-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('password-screen').style.display = 'none';
+                    document.getElementById('gift-scene').style.display = 'flex';
+                }, 1000);
+            } else { alert('التاريخ غلط يا كرزتي! ركزي شوية 🍒'); }
+        }
+
+        function openGift() {
+            playNextSong();
+            const photo = document.getElementById('mennaPhoto');
+            const box = document.getElementById('box');
+            const hint = document.getElementById('click-hint');
+            
+            box.style.transform = 'scale(0) rotate(360deg)';
+            hint.style.opacity = '0';
+            
+            setTimeout(() => {
+                box.style.display = 'none';
+                photo.style.display = 'block';
+                setTimeout(() => {
+                    photo.style.transform = 'translate(-50%, -50%) scale(1)';
+                    document.getElementById('main-content').style.display = 'block';
+                    document.getElementById('gift-scene').style.height = 'auto';
+                    setupScroll();
+                }, 100);
+            }, 500);
+        }
+
+        function setupScroll() {
+            const photo = document.getElementById('mennaPhoto');
+            const letters = document.querySelectorAll('.letter');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    photo.classList.add('scrolled-photo');
+                } else {
+                    photo.classList.remove('scrolled-photo');
+                }
+
+                letters.forEach(l => {
+                    const rect = l.getBoundingClientRect();
+                    if(rect.top < window.innerHeight - 100) {
+                        l.classList.add('show');
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
